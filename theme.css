@@ -1,0 +1,320 @@
+.theme-dark {
+  --background-primary: #070a09;
+  --background-primary-alt: #050807;
+  --background-secondary: #050807;
+  --background-secondary-alt: #040605;
+  --background-modifier-hover: #0c110f;
+  --background-modifier-active-hover: #131a17;
+  --background-modifier-border: #0e1411;
+
+  /* Локально установленные ретро-шрифты с кириллицей */
+  --font-text-theme: 'PT Mono', 'JetBrains Mono', 'Menlo', monospace;
+  --font-interface-theme: 'PT Mono', 'JetBrains Mono', 'Menlo', monospace;
+  --font-monospace-theme: 'JetBrains Mono', 'PT Mono', monospace;
+  --font-text-size: 15px;
+
+  --text-normal: #c6d2cb;
+  --text-muted: #7a8c83;
+  --text-faint: #4e5e56;
+  --interactive-accent: #5e9c7c;
+  --interactive-accent-hover: #74b392;
+  --text-accent: #7eb89a;
+  --text-accent-hover: #97ccb0;
+
+  --caret-color: #8ab89e;
+  --text-selection: rgba(126, 184, 154, 0.24);
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-normal);
+
+  --h1-color: #dce6e0;
+  --h2-color: #82b89b;
+  --h3-color: #d4a359;
+  --h4-color: #6a9980;
+
+  --tag-color: #8ab89e;
+  --tag-background: rgba(126, 184, 154, 0.12);
+  --tag-border-color: rgba(126, 184, 154, 0.28);
+  --tag-border-width: 1px;
+  --tag-radius: 5px;
+  --tag-padding-x: 6px;
+  --tag-padding-y: 2px;
+
+  --icon-size: 15px;
+  --icon-xs: 12px;
+  --icon-s: 14px;
+  --icon-m: 15px;
+  --icon-l: 17px;
+  --icon-stroke: 1.6px;
+  --icon-color: #7e9489;
+  --icon-color-hover: #a8c7b7;
+  --icon-color-active: #7eb89a;
+}
+
+.workspace, .workspace-leaf-content, .workspace-split, .status-bar, .titlebar {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body, .workspace, .nav-folder-title-content, .nav-file-title-content,
+.workspace-tab-header-inner-title, .view-header-title, .status-bar,
+.menu-item-title, .modal-title, .setting-item-name, .setting-item-description,
+.cm-scroller, .markdown-preview-view, .calendar, .workspace-drawer-vault-name,
+button, input {
+  font-family: 'PT Mono', 'JetBrains Mono', 'Menlo', monospace !important;
+  font-variant-ligatures: none;
+}
+
+.nav-folder-title-content, .nav-file-title-content, .workspace-tab-header-inner-title {
+  font-size: 13.5px !important;
+  letter-spacing: 0.01em;
+}
+
+/* Полоска прогресса чтения вверху экрана */
+.goblin-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #5e9c7c, #97ccb0);
+  box-shadow: 0 0 8px rgba(126, 184, 154, 0.6);
+  z-index: 10000;
+  pointer-events: none;
+  transition: width 0.1s ease-out;
+}
+
+/* Режим Фокус: скрываем боковые панели и шапку вкладок */
+body.goblin-focus-mode .workspace-ribbon,
+body.goblin-focus-mode .mod-left-split,
+body.goblin-focus-mode .mod-right-split {
+  display: none !important;
+}
+
+body.goblin-focus-mode .markdown-source-view.mod-cm6 .cm-scroller,
+body.goblin-focus-mode .markdown-preview-view {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Чекбоксы: аккуратные квадратики БЕЗ зачёркивания + кастомные статусы */
+input[type="checkbox"].task-list-item-checkbox {
+  border-radius: 4px !important;
+  border: 1.5px solid #6a9980 !important;
+  background-color: rgba(126, 184, 154, 0.06) !important;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+  background-color: #5e9c7c !important;
+  border-color: #7eb89a !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"],
+.markdown-preview-view ul > li.task-list-item.is-checked {
+  text-decoration: none !important;
+  color: var(--text-normal) !important;
+  opacity: 1 !important;
+}
+
+/* Статус [/] — в процессе (шалфейный полукруг/стрелка) */
+li[data-task="/"] > input[type="checkbox"],
+.HyperMD-task-line[data-task="/"] input[type="checkbox"] {
+  border-color: #7eb89a !important;
+  background: linear-gradient(135deg, #5e9c7c 50%, transparent 50%) !important;
+}
+
+/* Статус [!] — важно (янтарный) */
+li[data-task="!"] > input[type="checkbox"],
+.HyperMD-task-line[data-task="!"] input[type="checkbox"] {
+  border-color: #d4a359 !important;
+  background-color: rgba(212, 163, 89, 0.22) !important;
+}
+li[data-task="!"] > input[type="checkbox"]::after,
+.HyperMD-task-line[data-task="!"] input[type="checkbox"]::after {
+  content: "!";
+  color: #e9c46a;
+  font-size: 11px;
+  font-weight: bold;
+  position: absolute;
+  top: -2px;
+  left: 3.5px;
+}
+
+/* Статус [?] — вопрос (голубовато-мятный) */
+li[data-task="?"] > input[type="checkbox"],
+.HyperMD-task-line[data-task="?"] input[type="checkbox"] {
+  border-color: #6ab0b8 !important;
+  background-color: rgba(106, 176, 184, 0.2) !important;
+}
+li[data-task="?"] > input[type="checkbox"]::after,
+.HyperMD-task-line[data-task="?"] input[type="checkbox"]::after {
+  content: "?";
+  color: #8fd3db;
+  font-size: 11px;
+  font-weight: bold;
+  position: absolute;
+  top: -2px;
+  left: 3px;
+}
+
+/* Статус [-] — отменено (приглушённый минус без зачёркивания) */
+li[data-task="-"] > input[type="checkbox"],
+.HyperMD-task-line[data-task="-"] input[type="checkbox"] {
+  border-color: #5e6e66 !important;
+  background-color: rgba(94, 110, 102, 0.15) !important;
+}
+li[data-task="-"] > input[type="checkbox"]::after,
+.HyperMD-task-line[data-task="-"] input[type="checkbox"]::after {
+  content: "−";
+  color: #8f9e96;
+  font-size: 12px;
+  position: absolute;
+  top: -3px;
+  left: 2.5px;
+}
+
+/* Цитаты, коллауты, блоки кода, ссылки и скроллбары */
+.markdown-rendered blockquote, .cm-s-obsidian .HyperMD-quote {
+  border-left: 2px solid #6a9980 !important;
+  background-color: rgba(126, 184, 154, 0.06) !important;
+  padding: 6px 12px !important;
+  border-radius: 0 6px 6px 0;
+  color: #b5c7bd !important;
+}
+
+.callout {
+  background-color: rgba(126, 184, 154, 0.07) !important;
+  border: 1px dashed rgba(126, 184, 154, 0.32) !important;
+  border-left: 3px solid #7eb89a !important;
+  border-radius: 6px !important;
+}
+
+.markdown-rendered pre, .cm-s-obsidian .HyperMD-codeblock {
+  background-color: rgba(0, 0, 0, 0.28) !important;
+  border: 1px dashed rgba(126, 184, 154, 0.22);
+}
+
+::selection {
+  background-color: rgba(126, 184, 154, 0.26) !important;
+  color: #e4efe8 !important;
+}
+
+.cm-cursor, .cm-dropCursor {
+  border-left: 2px solid #8ab89e !important;
+  box-shadow: 0 0 6px rgba(138, 184, 158, 0.45);
+}
+
+.cm-hmd-internal-link, .internal-link, .external-link {
+  color: #8ab89e !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(138, 184, 158, 0.45);
+}
+
+::-webkit-scrollbar { width: 5px !important; height: 5px !important; background: transparent !important; }
+::-webkit-scrollbar-thumb { background: rgba(126, 184, 154, 0.14) !important; border-radius: 99px !important; }
+::-webkit-scrollbar-thumb:hover { background: rgba(126, 184, 154, 0.35) !important; }
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: #dce6e0;
+  text-shadow: 0 0 8px rgba(168, 199, 183, 0.55);
+}
+.workspace-tab-header-container { border-bottom: 1px dashed #2c3d35 !important; }
+
+.side-dock-ribbon-action svg.svg-icon { width: 15px !important; height: 15px !important; }
+.workspace-tab-header-inner-icon svg.svg-icon, .nav-action-button svg.svg-icon, .view-action svg.svg-icon {
+  width: 14px !important; height: 14px !important;
+}
+
+.nav-file-title.is-active, .nav-folder-title.is-active {
+  background-color: rgba(126, 184, 154, 0.14);
+  color: #cfe0d6;
+  border-radius: 6px;
+}
+
+.graph-view.color-fill { color: #7eb89a; }
+.graph-view.color-fill-highlight { color: #b4e0c8; }
+.graph-view.color-line { color: #2c3d35; }
+
+/* Панель управления в статус-баре (Глаз + Солнце) */
+.status-bar { overflow: visible !important; }
+.goblin-status-item { order: -10 !important; padding: 0 4px !important; display: flex; align-items: center; gap: 3px; }
+.goblin-bright-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.goblin-bright-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 5px;
+  color: #7eb89a; cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.goblin-bright-btn:hover, .goblin-bright-btn.is-active {
+  background-color: rgba(126, 184, 154, 0.18);
+  color: #b4e0c8;
+}
+.goblin-bright-btn svg { width: 13px; height: 13px; }
+
+.goblin-bright-popover {
+  display: none; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  flex-direction: column; align-items: center; gap: 8px; padding: 12px 10px;
+  background: rgba(18, 26, 22, 0.96); backdrop-filter: blur(12px);
+  border: 1px solid #31423a; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7); z-index: 9999;
+}
+.goblin-bright-wrap.is-open .goblin-bright-popover { display: flex; }
+.goblin-bright-val { font-size: 11px; font-weight: 500; color: #8ab89e; user-select: none; }
+.goblin-bright-slider-box { height: 100px; width: 22px; display: flex; align-items: center; justify-content: center; }
+
+.goblin-bright-slider {
+  -webkit-appearance: none; appearance: none; width: 92px; height: 4px;
+  background: #28362f; border-radius: 4px; outline: none;
+  transform: rotate(-90deg); cursor: pointer;
+}
+.goblin-bright-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 13px; height: 13px;
+  border-radius: 50%; background: #7eb89a; border: 2px solid #141c18; cursor: pointer;
+}
+
+/* Пункт 2: Архивное досье для свойств заметки (Properties / YAML) */
+.metadata-container {
+  background-color: rgba(126, 184, 154, 0.05) !important;
+  border: 1px dashed rgba(126, 184, 154, 0.28) !important;
+  border-left: 3px solid #6a9980 !important;
+  border-radius: 7px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 18px !important;
+}
+
+.metadata-properties-heading {
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+  color: #8ab89e !important;
+  text-transform: uppercase;
+}
+
+.metadata-property {
+  border-radius: 5px;
+  transition: background-color 0.15s ease;
+}
+
+.metadata-property:hover {
+  background-color: rgba(126, 184, 154, 0.08) !important;
+}
+
+.metadata-property-key-input {
+  color: #7eb89a !important;
+}
+
+/* Пункт 11: Анти-шум для служебных кнопок в боковых панелях */
+.nav-header,
+.workspace-leaf-content .view-header-nav-buttons,
+.workspace-leaf-content .view-actions {
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+.workspace-split:hover .nav-header,
+.nav-header:hover,
+.workspace-leaf-content:hover .view-header-nav-buttons,
+.workspace-leaf-content:hover .view-actions {
+  opacity: 1;
+}
