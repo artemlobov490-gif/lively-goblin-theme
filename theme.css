@@ -318,3 +318,13 @@ li[data-task="-"] > input[type="checkbox"]::after,
 .workspace-leaf-content:hover .view-actions {
   opacity: 1;
 }
+
+/* Правила пользователя: скрытие заголовка и папок вложений/рисунков */
+.hide-title .inline-title {
+  display: none;
+}
+
+.nav-folder-title[data-path="Вложения"],
+.nav-folder-title[data-path="Excalidraw"] {
+  display: none !important;
+}
