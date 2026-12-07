@@ -327,3 +327,5 @@ li[data-task="-"] > input[type="checkbox"]::after,
 .nav-folder-title[data-path="Вложения"]
   display: none !important;
 }
+
+.excalidraw .App-bottom-bar { bottom: 48px !important; z-index: 999 !important; pointer-events: auto !important; }
