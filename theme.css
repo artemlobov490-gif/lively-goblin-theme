@@ -345,3 +345,14 @@ li[data-task="-"] > input[type="checkbox"]::after,
 
 body { --file-line-width: 100% !important; }
 .markdown-source-view.mod-cm6 .cm-contentContainer, .markdown-source-view.mod-cm6 .cm-content { max-width: 100% !important; }
+
+.internal-embed.image-embed, .cm-embed-block {
+  max-width: 100% !important;
+  display: block !important;
+}
+.internal-embed.image-embed img, .markdown-preview-view img, .markdown-source-view img {
+  display: block !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+}
