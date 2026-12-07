@@ -91,7 +91,7 @@ body.goblin-focus-mode .mod-right-split {
 
 body.goblin-focus-mode .markdown-source-view.mod-cm6 .cm-scroller,
 body.goblin-focus-mode .markdown-preview-view {
-  max-width: 100%;
+  max-width: 780px;
   margin: 0 auto;
 }
 
@@ -324,7 +324,7 @@ li[data-task="-"] > input[type="checkbox"]::after,
   display: none;
 }
 
-.nav-folder-title[data-path="Вложения"] {
+.nav-folder-title[data-path="Вложения"]
   display: none !important;
 }
 
@@ -332,27 +332,5 @@ li[data-task="-"] > input[type="checkbox"]::after,
 
 .markdown-preview-view img, .markdown-source-view img {
   max-width: 100% !important;
-  height: auto !important;
-}
-
-.markdown-source-view.mod-cm6 .cm-sizer,
-.markdown-preview-view .markdown-preview-sizer {
-  max-width: 100% !important;
-  width: 100% !important;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
-}
-
-body { --file-line-width: 100% !important; }
-.markdown-source-view.mod-cm6 .cm-contentContainer, .markdown-source-view.mod-cm6 .cm-content { max-width: 100% !important; }
-
-.internal-embed.image-embed, .cm-embed-block {
-  max-width: 100% !important;
-  display: block !important;
-}
-.internal-embed.image-embed img, .markdown-preview-view img, .markdown-source-view img {
-  display: block !important;
-  max-width: 100% !important;
-  width: auto !important;
   height: auto !important;
 }
