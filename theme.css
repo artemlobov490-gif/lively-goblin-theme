@@ -329,3 +329,8 @@ li[data-task="-"] > input[type="checkbox"]::after,
 }
 
 .excalidraw .App-bottom-bar { bottom: 48px !important; z-index: 999 !important; pointer-events: auto !important; }
+
+.markdown-preview-view img, .markdown-source-view img {
+  max-width: 100% !important;
+  height: auto !important;
+}
