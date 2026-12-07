@@ -334,3 +334,11 @@ li[data-task="-"] > input[type="checkbox"]::after,
   max-width: 100% !important;
   height: auto !important;
 }
+
+.markdown-source-view.mod-cm6 .cm-sizer,
+.markdown-preview-view .markdown-preview-sizer {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
