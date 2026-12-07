@@ -91,7 +91,7 @@ body.goblin-focus-mode .mod-right-split {
 
 body.goblin-focus-mode .markdown-source-view.mod-cm6 .cm-scroller,
 body.goblin-focus-mode .markdown-preview-view {
-  max-width: 780px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -324,7 +324,7 @@ li[data-task="-"] > input[type="checkbox"]::after,
   display: none;
 }
 
-.nav-folder-title[data-path="Вложения"]
+.nav-folder-title[data-path="Вложения"] {
   display: none !important;
 }
 
@@ -342,3 +342,6 @@ li[data-task="-"] > input[type="checkbox"]::after,
   padding-left: 24px !important;
   padding-right: 24px !important;
 }
+
+body { --file-line-width: 100% !important; }
+.markdown-source-view.mod-cm6 .cm-contentContainer, .markdown-source-view.mod-cm6 .cm-content { max-width: 100% !important; }
